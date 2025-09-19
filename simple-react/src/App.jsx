@@ -1,15 +1,17 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { Suspense, useState } from 'react'
+import Countries from './components/Countries/Countries'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
 
+const countriesPromise = fetch('https://openapi.programming-hero.com/api/all')
+.then(res => res.json())
+function App() {
   return (
     <>
       
-      <h1>React World On The Go</h1>
+      <Suspense fallback ={<p>Obayed On the Go</p>}>
+        <Countries countriesPromise={countriesPromise}></Countries>
+      </Suspense>
       
     </>
   )
